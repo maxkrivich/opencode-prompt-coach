@@ -1,0 +1,65 @@
+{
+  "name": "opencode-prompt-coach",
+  "version": "0.1.0",
+  "description": "Your AI prompts, leveled up. An OpenCode plugin that evaluates and improves your prompts in real-time.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "check": "bun run typecheck && bun run lint && bun run format:check",
+    "prepublishOnly": "bun run check && bun run build",
+    "test": "bun test"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "prompt",
+    "prompt-engineering",
+    "coaching",
+    "ai",
+    "llm",
+    "developer-tools"
+  ],
+  "author": "Max Kryvych",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxkrivich/opencode-prompt-coach.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maxkrivich/opencode-prompt-coach/issues"
+  },
+  "homepage": "https://github.com/maxkrivich/opencode-prompt-coach#readme",
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.2.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.2.21",
+    "@opencode-ai/sdk": "^1.2.21",
+    "@types/bun": "^1.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.9.0"
+  }
+}
