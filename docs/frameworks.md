@@ -9,7 +9,7 @@ Source: [Writing Effective AI Prompts](https://nvoulgaris.com/writing-effective-
 ## Quick selection guide
 
 | If your prompt is about… | Use |
-|--------------------------|-----|
+| ------------------------------- | ------ |
 | Writing code, a function, or a test | RTF |
 | Code that must fit your existing codebase | CODE |
 | Documentation, a README, or an explanation for an audience | CO-STAR |
@@ -32,12 +32,14 @@ Source: [Writing Effective AI Prompts](https://nvoulgaris.com/writing-effective-
 | **Format** | How should the output be structured? |
 
 ### Before (no framework)
-```
+
+```text
 write a unit test for the email service
 ```
 
 ### After (RTF)
-```
+
+```text
 Role: Senior Java developer.
 Task: Write a unit test for EmailNotificationService.send() that covers the happy path and a failed SMTP connection.
 Format: JUnit 5. Provide only the test class inside a code block, no explanation.
@@ -57,12 +59,14 @@ Format: JUnit 5. Provide only the test class inside a code block, no explanation
 | **Expectations** | What does a good output look like? |
 
 ### Before
-```
+
+```text
 add an endpoint for creating tasks
 ```
 
 ### After (CODE)
-```
+
+```text
 Context: REST API for a task management app built with Spring Boot and Kotlin.
 Objective: Add a controller method to create a new Task.
 Details: Task has fields: title (String, required), description (String, optional), dueDate (LocalDate). Use the existing TaskService.create(TaskRequest) method. The app uses Spring Security — the endpoint must require authentication.
@@ -85,12 +89,14 @@ Expectations: Provide only the controller method with correct annotations for a 
 | **Response format** | Numbered list, prose paragraphs, table? |
 
 ### Before
-```
+
+```text
 explain our message queue to the new hire
 ```
 
 ### After (CO-STAR)
-```
+
+```text
 Context: We recently added a RabbitMQ-backed message queue to handle background job processing in our Spring Boot app.
 Objective: Help a new backend hire understand why it exists and how messages flow through the system.
 Style: Conversational but technically accurate.
@@ -114,12 +120,14 @@ Response format: Numbered steps for the happy-path flow, then a short paragraph 
 | **Narrowing** | What constraints or assumptions apply? |
 
 ### Before
-```
+
+```text
 help me set up GitHub Actions for my Kotlin project
 ```
 
 ### After (RISEN)
-```
+
+```text
 Role: DevOps engineer experienced with Kotlin and GitHub Actions.
 Instructions: Create a GitHub Actions CI pipeline for a Kotlin multi-module project.
 Steps: Provide them in order — checkout, set up JDK, cache Gradle dependencies, run tests, report results.
@@ -141,12 +149,14 @@ Narrowing: Uses Gradle 8, JUnit 5, JDK 21. Assume no self-hosted runners. Keep t
 | **Expectation** | What format should the output take? |
 
 ### Before
-```
+
+```text
 review my function
 ```
 
 ### After (RACE)
-```
+
+```text
 Role: Kotlin code reviewer focused on correctness and safety.
 Action: Identify potential NullPointerException risks in the function below.
 Context: This runs in a Spring Boot service. Some fields come from the database and may be null at runtime even if not marked nullable in the Kotlin type.
@@ -167,12 +177,14 @@ Expectation: List only the risky lines with a one-line explanation and the minim
 | **Bound the steps** | Optionally add "in no more than 5 steps" to control output length |
 
 ### Before
-```
+
+```text
 why does my DFS fail on cyclic graphs
 ```
 
 ### After (CoT)
-```
+
+```text
 Think step-by-step.
 
 Given this recursive Kotlin DFS traversal function [paste code], explain:
@@ -195,13 +207,17 @@ Keep each step to 2–3 sentences.
 | **Evaluate** | Ask for pros/cons per option |
 | **Recommend** | Ask for a final recommendation with rationale |
 
+how should I design the API for a booking system
+
 ### Before
-```
+
+```text
 how should I design the API for a booking system
 ```
 
 ### After (ToT)
-```
+
+```text
 Explore three different REST resource structures for a booking system API (resources: users, venues, bookings, time slots).
 
 For each approach:
@@ -226,12 +242,14 @@ Then recommend one and explain why in 2 sentences. Keep the total response under
 | **Example** | Provide a before snippet for the AI to work from |
 
 ### Before
-```
+
+```text
 show me how to use lambdas in Kotlin
 ```
 
 ### After (CARE)
-```
+
+```text
 Context: We are migrating a Spring Boot service from Java to Kotlin. Some code still uses anonymous inner classes.
 Action: Show how to replace anonymous Runnable and Comparator implementations with Kotlin lambdas.
 Result: Idiomatic, concise Kotlin that a Java developer can understand.
@@ -249,7 +267,7 @@ Provide the Kotlin equivalent (after) and a one-line note on why this is preferr
 ## Comparison table
 
 | Framework | Code Generation | Debugging | Architecture | Documentation |
-|-----------|:-:|:-:|:-:|:-:|
+| --------- | :------------: | :-------: | :----------: | :-----------: |
 | **RTF** | ✅✅✅ | ✅✅ | ✅ | ✅✅ |
 | **CODE** | ✅✅✅ | ✅✅ | ✅✅ | ✅✅ |
 | **CO-STAR** | ✅✅ | ✅ | ✅✅ | ✅✅✅ |

@@ -1,84 +1,94 @@
 # opencode-prompt-coach
-> An [opencode](https://opencode.ai) plugin that evaluates your AI prompts and rewrites them using established prompt engineering frameworks — helping beginners get better results while spending fewer tokens.
 
-## How to Use
+> An [opencode](https://opencode.ai) custom command that evaluates your AI prompts and rewrites them using established prompt engineering frameworks — helping you get better results while spending fewer tokens.
 
-### Prerequisites
+---
 
-Ensure you have the following tools installed:
+## How it works
 
-- **Make**: To execute the installation and removal targets.
-- **OpenCode**: For testing the global command integration.
+opencode supports custom slash commands defined as Markdown files placed in `~/.config/opencode/commands/`. This project is a single file — `commands/coach.md` — installed via a symlink so your local edits are reflected immediately without reinstalling.
 
-### Installation
+Type `/coach` in opencode, enter your prompt, and get back a rating, framework breakdown, and a fully rewritten prompt.
 
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/your-username/ocpc.git
-    cd ocpc
-    ```
-2. Use `make install` to link the `coach.md` command globally:
-    ```bash
-    make install
-    ```
-3. Verify the installation by checking the command directory:
-    ```bash
-    ls ~/.config/opencode/commands/
-    # coach.md should appear
-    ```
+---
 
-### Uninstallation
+## Installation
 
-To remove the command from the global scope:
+```bash
+git clone https://github.com/your-org/opencode-prompt-coach
+cd opencode-prompt-coach
+make install
+```
+
+That's it. Open opencode and type `/coach`.
+
+To uninstall:
 
 ```bash
 make uninstall
 ```
 
-### Editor Configuration
+---
 
-This project includes an `.editorconfig` file to enforce consistent conventions. Ensure your text editor or IDE supports EditorConfig.
+## The 8 frameworks
 
-### Linting
+| Framework | Components | Best for |
+|-----------|-----------|---------|
+| ⚡ **RTF** | Role · Task · Format | Code writing, debugging, focused docs |
+| 🧱 **CODE** | Context · Objective · Details · Expectations | Code that must fit an existing codebase |
+| 🌟 **CO-STAR** | Context · Objective · Style · Tone · Audience · Response | Docs, READMEs, audience-specific explanations |
+| 🪜 **RISEN** | Role · Instructions · Steps · End goal · Narrowing | Multi-step tasks: CI/CD, migrations, refactors |
+| 🏁 **RACE** | Role · Action · Context · Expectation | Code reviews and targeted fixes |
+| 🧠 **CoT** | Chain of Thought | Debugging tricky logic, algorithm design |
+| 🌳 **ToT** | Tree of Thoughts | Architecture decisions, design trade-offs |
+| 🎯 **CARE** | Context · Action · Result · Example | Teaching patterns, before/after code |
 
-Markdown linting is enforced via the following steps:
+---
 
-1. **Install Markdown Linting Tools**: Install the required packages locally:
-   ```sh
-   npm install --save-dev markdownlint markdownlint-cli
-   ```
-
-2. **Run Linter Locally**: To manually run the linter and ensure all Markdown files adhere to standards:
-   ```sh
-   npx markdownlint '**/*.md'
-   ```
-
-3. **GitHub Actions Integration**: Linting is automated in CI/CD to validate Markdown files in the pipeline before they are merged. See `.github/workflows/lint-markdown.yml` for details.
-
-4. **Configuration File**: The `.markdownlint.json` file defines rules for linting, including exceptions and must-adhered conventions.
-
-## Project Structure
+## Usage
 
 ```
-.
-├── .editorconfig                # Enforces coding standards
-├── .github                      # GitHub workflows and templates
-│   ├── ISSUE_TEMPLATE           # Issue and feature request templates
-│   ├── workflows
-│       ├── pre-commit.yml       # Runs lint checks
-├── commands
-│   └── coach.md                 # Sample command linked globally
-├── Makefile                     # Used for installation and uninstallation
-└── README.md                    # Project documentation
+/coach fix my code
+/coach write a function that sorts users by last active date
+/coach set up GitHub Actions for a Kotlin project
+/coach review this function for null pointer risks
+/coach explain the difference between these two API designs
 ```
 
-## Contribution
+---
 
-If you'd like to contribute:
+## Project structure
 
-1. Follow the [CONTRIBUTING.md](CONTRIBUTING.md) guide.
-2. Submit a pull request with your enhancements.
+```
+opencode-prompt-coach/
+├── commands/
+│   └── coach.md          ← the entire project — edit this to change behavior
+├── docs/
+│   └── frameworks.md     ← reference for the 8 frameworks
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── workflows/
+│   └── pull_request_template.md
+├── Makefile              ← install / uninstall symlink
+├── AGENTS.md
+├── CONTRIBUTING.md
+└── README.md
+```
+
+---
+
+## How the symlink works
+
+`make install` runs:
+
+```bash
+ln -sf $(CURDIR)/commands/coach.md ~/.config/opencode/commands/coach.md
+```
+
+Because it's a symlink, any edit you make to `commands/coach.md` is instantly live — no reinstall needed. opencode reads the file on each invocation.
+
+---
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT

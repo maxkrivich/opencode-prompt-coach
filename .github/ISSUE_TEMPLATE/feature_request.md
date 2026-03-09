@@ -1,22 +1,22 @@
 ---
-name: Feature Request
-about: Suggest an idea or enhancement for the project
+name: Feature request
+about: Suggest a new framework, output improvement, or behavior change
+labels: enhancement
 ---
 
-# Feature Request
+## What would you like to see?
 
-## Is your feature request related to a problem? Please describe.
+<!-- Describe the change or addition clearly. -->
 
-A clear and concise description of the problem. Ex: "I'm always frustrated when..."
+## Why would this be useful?
 
-## Describe the Solution You’d Like
+<!-- What problem does it solve? What kind of prompts would benefit? -->
 
-A clear and concise description of what you want to happen.
+## Example
 
-## Describe Alternatives You’ve Considered
+<!-- If you're suggesting a new framework, describe its components and what it's best for.
+If you're suggesting an output format change, show what you'd like it to look like. -->
 
-A clear and concise description of any alternative solutions or features you've considered.
+## Anything else?
 
-## Additional Context
-
-Add any other context, screenshots, or details about the feature request here.
+<!-- Links, references, prior art, etc. -->

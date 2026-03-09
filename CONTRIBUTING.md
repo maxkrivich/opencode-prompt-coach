@@ -1,60 +1,67 @@
-# Contributing to This Project
+# Contributing
 
-We welcome contributions from everyone! Follow the guidelines below to ensure a smooth contribution process.
-
-## How to Contribute
-
-1. **Fork the Repository**
-   - Click on "Fork" to create a personal copy of the repository.
-   - Clone your forked repository:
-     ```bash
-     git clone https://github.com/your-username/ocpc.git
-     cd ocpc
-     ```
-
-2. **Set Up Your Environment**
-   - Install pre-commit hooks:
-     ```bash
-     pre-commit install
-     ```
-   - Test your setup by running:
-     ```bash
-     pre-commit run --all-files
-     ```
-
-3. **Make Your Changes**
-   - Create a new branch for your work:
-     ```bash
-     git checkout -b feature/new-feature
-     ```
-   - Work on your changes, ensuring to follow Markdown and code style guidelines.
-
-4. **Commit Your Changes**
-   - Stage your changes:
-     ```bash
-     git add .
-     ```
-   - Run pre-commit checks:
-     ```bash
-     pre-commit run
-     ```
-   - Commit:
-     ```bash
-     git commit -m "Add new feature"
-     ```
-
-5. **Submit a Pull Request**
-   - Push your branch to your fork:
-     ```bash
-     git push origin feature/new-feature
-     ```
-   - Go to the original repository and create a Pull Request.
-   - Describe your changes thoroughly and link to any related issues.
+Thanks for your interest in contributing to `opencode-prompt-coach`.
 
 ---
 
-## Code of Conduct
+## What this project is
 
-- Be respectful and inclusive to everyone.
-- Provide constructive feedback and reviews.
-- Honor existing contributions with care.
+A single Markdown file — `commands/coach.md` — that opencode loads as a custom `/coach` slash command. There is no build step, no TypeScript, no dependencies. If you want to change how the coach behaves, you edit that one file.
+
+---
+
+## Setup
+
+```bash
+git clone https://github.com/your-org/opencode-prompt-coach
+cd opencode-prompt-coach
+make install
+```
+
+That's all. opencode will now show `/coach` in the slash command menu.
+
+---
+
+## Making changes
+
+All coaching behavior lives in `commands/coach.md`. Because the install creates a symlink, any edit you make is live immediately — just save the file and run `/coach` again in opencode. No reinstall needed.
+
+Things you might want to improve:
+- The framework selection logic
+- The output format or report structure
+- Adding a new prompt engineering framework
+- Fixing unclear or incorrect instructions
+
+If you add a new framework, also add it to the table in `README.md` and `docs/frameworks.md`.
+
+---
+
+## What makes a good contribution
+
+Good:
+- Improving the coaching prompt for clearer, more actionable output
+- Adding a well-established prompt engineering framework with a clear use case
+- Fixing typos or incorrect framework descriptions
+- Improving the README or docs
+
+Please avoid:
+- Adding a build system, `package.json`, or any dependencies
+- Renaming `coach.md` — the filename is the slash command name and changing it breaks existing users
+- Adding TypeScript, an MCP server, or any runtime code
+
+---
+
+## Submitting a pull request
+
+1. Fork the repo and create a branch: `git checkout -b my-change`
+2. Edit `commands/coach.md` (and docs if relevant)
+3. Test by running `/coach` in opencode with a few different prompt types
+4. Open a pull request — fill out the PR template and describe what you changed and why
+
+---
+
+## Reporting bugs or requesting features
+
+Use the issue templates:
+- **Bug report** — something `/coach` does wrong or unexpectedly
+- **Feature request** — a new framework, output format, or behavior you'd like to see

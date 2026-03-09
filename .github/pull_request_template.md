@@ -1,29 +1,44 @@
-# Pull Request Template
+## What does this PR do?
 
-## Description
+<!-- One sentence summary. -->
 
-Provide a brief and clear description of what this pull request does. Include motivation and background if relevant.
+## Why?
+
+<!-- What problem does it solve or what does it improve? -->
+
+## What changed?
+
+- [ ] `commands/coach.md` — coaching logic / prompt
+- [ ] `docs/frameworks.md` — framework reference
+- [ ] `README.md` — documentation
+- [ ] `Makefile` — install/uninstall
+- [ ] Other: <!-- describe -->
+
+## How did you test it?
+
+<!-- Describe the prompts you ran through /coach and what the output looked like before and after. -->
+
+**Before:**
+```
+/coach [your test prompt]
+```
+Output:
+```
+paste old output
+```
+
+**After:**
+```
+/coach [your test prompt]
+```
+Output:
+```
+paste new output
+```
 
 ## Checklist
 
-- [ ] I have followed the project setup and contribution guidelines.
-- [ ] I ran pre-commit checks locally and they passed.
-- [ ] The changes are documented (if applicable).
-- [ ] I have added tests that prove my changes work (if applicable).
-- [ ] I have included updates to the documentation (if applicable).
-
-## Related Issues
-
-- Closes #...
-- Fixes #...
-
-## Type of Change
-
-- [ ] Feature
-- [ ] Bug Fix
-- [ ] Documentation
-- [ ] Other
-
-## Additional Notes
-
-Include any additional comments or screenshots.
+- [ ] Tested with at least 3 different prompt types
+- [ ] `commands/coach.md` filename is unchanged
+- [ ] No build system, package.json, or dependencies added
+- [ ] Docs updated if a new framework was added

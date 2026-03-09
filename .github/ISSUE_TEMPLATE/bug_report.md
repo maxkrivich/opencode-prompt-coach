@@ -1,37 +1,38 @@
 ---
-name: Bug Report
-about: Report a bug to help improve the project
+name: Bug report
+about: Something /coach does wrong or unexpectedly
+labels: bug
 ---
 
-# Bug Report
+## What happened
 
-## Description
+<!-- Describe what went wrong. -->
 
-Provide a clear and concise description of the bug. What happened? What did you expect to happen?
+## What you expected to happen
 
-## Steps to Reproduce
+<!-- Describe what you expected instead. -->
 
-Steps to reproduce the behavior:
+## Prompt you used
 
-1. Go to '...'
-2. Click on '...'
-3. Scroll down to '...'
-4. See error
+<!-- Paste the prompt you gave to /coach. -->
 
-## Expected Behavior
+```
+your prompt here
+```
 
-A clear and concise description of what you expected to happen.
+## Output you received
 
-## Screenshots
+<!-- Paste the full output /coach returned. -->
 
-If applicable, add screenshots to help explain your problem.
+```
+output here
+```
+
+## What's wrong with the output
+
+<!-- E.g. wrong framework selected, missing components, improved prompt is worse than the original, rating seems off. -->
 
 ## Environment
 
-- OS: [e.g., macOS 13.3]
-- Browser or Terminal: [e.g., Chrome 110, zsh]
-- Project Version: [e.g., 1.0.0]
-
-## Additional Context
-
-Add any other context about the problem here.
+- opencode version:
+- OS:

@@ -1,39 +1,67 @@
-# Agents Directory
+# AGENTS.md
 
-This file is a placeholder for detailed documentation regarding agents used in this project.
+Guidelines for AI agents (Codex, Claude, Copilot, etc.) working on this repo.
 
-### Purpose
+---
 
-- Each agent serves a specific role related to the functionality of the repository.
-- Add information about newly developed or integrated agents here.
+## What this project is
 
-### Example Agent
+`opencode-prompt-coach` is a **single Markdown file** — `commands/coach.md` — that opencode loads as a custom `/coach` slash command.
 
-- **Name**: Evaluation Agent
-- **Role**: Assists in evaluating prompts for clarity and precision.
-- **Implementation Details**:
-  - Configuration files
-  - Supporting scripts
+It is **not** a TypeScript project. It is **not** an MCP server. It is **not** a CLI tool. There is no build step. There is no `dist/`. The entire coaching logic lives in one `.md` file.
 
-### Markdown Linting
+---
 
-- **Purpose**: Enforces consistent formatting standards for Markdown files throughout the repository.
-- **Setup**:
-  1. Install `markdownlint` and `markdownlint-cli`:
-     ```sh
-     npm install --save-dev markdownlint markdownlint-cli
-     ```
-  2. Add a `.markdownlint.json` file to configure linting rules (already provided in the repo).
+## Architecture
 
-- **Usage**:
-  - Run the linter manually using:
-    ```sh
-    npx markdownlint '**/*.md'
-    ```
-  - The GitHub Action ensures linting on every `push` or `pull_request` for Markdown files.
+```
+commands/coach.md   ← the whole project
+Makefile            ← symlinks coach.md into ~/.config/opencode/commands/
+```
 
-- **GitHub Action**:
-  - Located at `.github/workflows/lint-markdown.yml`.
-  - Automatically runs the linter to validate Markdown files.
+`make install` creates:
+```
+~/.config/opencode/commands/coach.md → /path/to/repo/commands/coach.md
+```
 
-Keep this section updated with additional tooling or configurations added to enhance the linting setup!
+opencode discovers any `.md` file in `~/.config/opencode/commands/` and exposes it as a slash command. The filename becomes the command name — `coach.md` → `/coach`.
+
+---
+
+## Key constraints
+
+- **Do not add TypeScript, a build system, or an MCP server** — the project was deliberately simplified to a single Markdown file
+- **Do not rename `coach.md`** — the filename is the slash command name; renaming it changes or breaks the command for existing users
+- **Do not add a `package.json`** — there are no dependencies
+- **All coaching logic lives in `commands/coach.md`** — that is the only file that matters for behavior
+
+---
+
+## How to change the coaching behavior
+
+Edit `commands/coach.md`. Because the install is a symlink, changes are live immediately — no `make install` needed after the first install.
+
+Things you might want to change:
+- The system prompt / instructions at the top of the file
+- The framework selection logic or framework table
+- The output format / report structure
+- Adding or removing frameworks
+
+---
+
+## How to test changes
+
+1. Run `make install` once (if not already installed)
+2. Edit `commands/coach.md`
+3. Open opencode and type `/coach` — changes are live immediately
+
+There is no automated test suite. Testing is manual via opencode.
+
+---
+
+## What NOT to do
+
+- Do not create `dist/`, `src/`, `node_modules/`, or any build artifacts
+- Do not add a `prepublishOnly` script or npm publish workflow
+- Do not change the Makefile symlink target path — it must point to `~/.config/opencode/commands/`
+- Do not add runtime dependencies
